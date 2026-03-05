@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plant Growth Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #e8f5e9;
+            text-align: center;
+        }
+        h1 {
+            color: #2e7d32;
+        }
+        form {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input, textarea {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+        }
+        button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+        }
+        th, td {
+            border: 1px solid gray;
+            padding: 10px;
+        }
+        img {
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Plant Growth Tracker</h1>
+    <form id="userForm">
+        <input type="text" id="username" placeholder="Username"><br>
+        <input type="text" id="fullName" placeholder="Full Name"><br>
+        <input type="number" id="age" placeholder="Age"><br>
+        <input type="text" id="class" placeholder="Class (e.g., 11-B)"><br>
+        <button type="submit">Save Profile</button>
+    </form>
+    <form id="growthForm">
+        <input type="date" id="date" required><br>
+        <input type="number" id="height" placeholder="Height (cm)" required><br>
+        <textarea id="note" placeholder="Observation"></textarea><br>
+        <input type="file" id="photo" accept="image/*"><br>
+        <button type="submit">Add Update</button>
+    </form>
+    <table id="growthTable">
+        <tr>
+            <th>Date</th>
+            <th>Height</th>
+            <th>Observation</th>
+            <th>Photo</th>
+        </tr>
+    </table>
+
+    <script>
+        document.getElementById("growthForm").addEventListener("submit", function(e){
+            e.preventDefault();
+            let date = document.getElementById("date").value;
+            let height = document.getElementById("height").value;
+            let note = document.getElementById("note").value;
+            let photoInput = document.getElementById("photo");
+            let table = document.getElementById("growthTable");
+            let row = table.insertRow();
+            row.insertCell(0).innerText = date;
+            row.insertCell(1).innerText = height + " cm";
+            row.insertCell(2).innerText = note;
+            let imgCell = row.insertCell(3);
+            if(photoInput.files.length > 0){
+                let img = document.createElement("img");
+                img.src = URL.createObjectURL(photoInput.files[0]);
+                imgCell.appendChild(img);
+            }
+            document.getElementById("growthForm").reset();
+        });
+    </script>
+</body>
+</html>
